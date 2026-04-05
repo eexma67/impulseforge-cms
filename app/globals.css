@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+@layer base {
+  :root {
+    --green: #00ff88;
+    --dark:  #050a0a;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-brand-dark text-brand-text font-sans antialiased; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a1414; }
+  ::-webkit-scrollbar-thumb { background: #00ff8840; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00ff8880; }
+}
+
+@layer components {
+  /* Grid texture background */
+  .grid-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-green text-brand-dark
+           font-mono font-bold text-xs tracking-widest uppercase px-6 py-3
+           transition-transform hover:-translate-y-0.5 cursor-pointer;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-white/20 text-brand-text
+           font-mono text-xs tracking-widest uppercase px-6 py-3
+           transition-colors hover:border-brand-green hover:text-brand-green cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 border border-red-500/30 text-red-400
+           font-mono text-xs tracking-widest uppercase px-4 py-2
+           transition-colors hover:bg-red-500/10 cursor-pointer;
+  }
+
+  .input {
+    @apply w-full bg-brand-dark2 border border-white/10 text-brand-text
+           font-sans text-sm px-4 py-3 outline-none
+           focus:border-brand-green transition-colors placeholder:text-brand-dim;
+  }
+
+  .label {
+    @apply block font-mono text-xs tracking-widest text-brand-dim uppercase mb-2;
+  }
+
+  .card {
+    @apply bg-brand-dark2 border border-white/[0.06] p-6;
+  }
+
+  .tag {
+    @apply inline-block font-mono text-xs tracking-widest text-brand-green uppercase;
+  }
+
+  .prose-custom {
+    @apply prose prose-invert prose-p:text-brand-text prose-headings:text-white
+           prose-code:text-brand-green prose-a:text-brand-green max-w-none;
+  }
+}
